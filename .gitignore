@@ -1,0 +1,40 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# IDE settings
+.idea/
+.vscode/
+
+# Compiled Java
+*.class
+*.jar
+
+# COMSOL binary files
+*.mph
+*.mphbin
+*.recovery
+*.status
+*.lock
+*.log
+
+# Backups and test runs
+backup/
+automation_tests/
+
+# Raw simulation archives - review before publishing
+runs/
+Model/
+templates/
+
+# Local metadata containing machine-specific paths
+**/run_metadata.json
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
