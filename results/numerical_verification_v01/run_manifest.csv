@@ -1,0 +1,9 @@
+run,main_elements,radial_elements,dt_max_s,relative_tolerance,particle_element_order,temperature_K,C_rate,duration_s,output_interval_s,added_CEI_resistance
+DFN_001,65,10,60,0.0001,2,298.15,0.2,18000,60,False
+DFN_002,130,10,60,0.0001,2,298.15,0.2,18000,60,False
+DFN_003,260,10,60,0.0001,2,298.15,0.2,18000,60,False
+DFN_004,130,20,60,0.0001,2,298.15,0.2,18000,60,False
+DFN_005,130,40,60,0.0001,2,298.15,0.2,18000,60,False
+DFN_006,130,20,30,0.0001,2,298.15,0.2,18000,60,False
+DFN_007,130,20,15,0.0001,2,298.15,0.2,18000,60,False
+DFN_008,130,20,30,1e-05,2,298.15,0.2,18000,60,False
