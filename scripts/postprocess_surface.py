@@ -1,7 +1,7 @@
 import subprocess
 import os
 import argparse
-
+import numpy as np
 from pathlib import Path
 
 from run_comsol import (
@@ -38,6 +38,31 @@ def main():
 
         if not model.is_file():
             raise FileNotFoundError(model)
+
+        # Reference time grid from the solved discharge data
+        run_id = model.parent.name
+
+        discharge_file = (
+                model.parent / f"{run_id}_discharge.csv"
+        )
+
+        discharge = np.loadtxt(
+            discharge_file,
+            delimiter=",",
+            comments="%",
+            ndmin=2,
+        )
+
+        reference_time = discharge[:, 0]
+
+        if len(reference_time) < 2:
+            raise ValueError("Insufficient discharge records.")
+
+        if not np.isfinite(reference_time).all():
+            raise ValueError("Invalid discharge timestamps.")
+
+        if not np.all(np.diff(reference_time) > 0):
+            raise ValueError("Non-increasing discharge timestamps.")
 
         output = model.parent / "surface_analysis"
 
@@ -78,9 +103,26 @@ def main():
 
                 info = validate_csv(file, 2)
 
-                if info["rows"] != 301:
+                surface = np.loadtxt(
+                    file,
+                    delimiter=",",
+                    comments="%",
+                    ndmin=2,
+                )
+
+                if info["rows"] != len(reference_time):
                     raise ValueError(
                         f"Unexpected row count: {file}"
+                    )
+
+                if not np.allclose(
+                        surface[:, 0],
+                        reference_time,
+                        rtol=0,
+                        atol=1e-7,
+                ):
+                    raise ValueError(
+                        f"Time grid mismatch: {file}"
                     )
 
                 print(

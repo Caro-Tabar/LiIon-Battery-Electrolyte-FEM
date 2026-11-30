@@ -46,7 +46,8 @@ public class ComsolRunner {
             "t_end",
             "rtol_num",
             "T_cell",
-            "C_rate"
+            "C_rate",
+            "V_cutoff"
         };
 
         for (String parameter : parameters) {

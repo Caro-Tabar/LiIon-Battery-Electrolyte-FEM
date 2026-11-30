@@ -113,12 +113,26 @@ def main():
     parser.add_argument("--temperature", type=float, default=298.15)
     parser.add_argument("--crate", type=float, default=0.2)
 
+    parser.add_argument(
+        "--template",
+        type=Path,
+        default=TEMPLATE,
+    )
+
+    parser.add_argument(
+        "--v-cutoff",
+        type=float,
+        default=3.5,
+    )
+
     args = parser.parse_args()
+
+    template = args.template.resolve()
 
     if not args.run_id.replace("_", "").isalnum():
         raise ValueError("Invalid run ID")
 
-    for path in (BATCH, COMPILER, JAVA, TEMPLATE):
+    for path in (BATCH, COMPILER, JAVA, template):
         if not path.is_file():
             raise FileNotFoundError(path)
 
@@ -142,14 +156,15 @@ def main():
         "rtol_num": str(args.rtol),
         "T_cell": f"{args.temperature}[K]",
         "C_rate": str(args.crate),
+        "V_cutoff": f"{args.v_cutoff}[V]",
     }
 
     metadata = {
         "run_id": args.run_id,
         "status": "running",
         "start_utc": datetime.now(timezone.utc).isoformat(),
-        "template": str(TEMPLATE),
-        "template_sha256": sha256(TEMPLATE),
+        "template": str(template),
+        "template_sha256": sha256(template),
         "parameters": parameters,
         "expected_mesh_elements": 65 * args.mesh,
     }
@@ -174,7 +189,7 @@ def main():
         env = os.environ.copy()
 
         env.update({
-            "CEI_TEMPLATE": str(TEMPLATE),
+            "CEI_TEMPLATE": str(template),
             "CEI_OUTPUT_DIR": str(output),
             "CEI_RUN_ID": args.run_id,
         })
