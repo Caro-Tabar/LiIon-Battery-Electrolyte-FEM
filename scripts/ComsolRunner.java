@@ -63,6 +63,17 @@ public class ComsolRunner {
             );
         }
 
+        String ceiResistance = System.getenv("CEI_R_CEI");
+
+        if (ceiResistance != null && !ceiResistance.isEmpty()) {
+
+            model.param().set("R_CEI", ceiResistance);
+
+            System.out.println(
+                "PARAM R_CEI = " + model.param().get("R_CEI")
+            );
+        }
+
         // Redirect all exports before solving
         for (String[] row : RESULTS) {
 

@@ -125,6 +125,13 @@ def main():
         default=3.5,
     )
 
+    parser.add_argument(
+        "--r-cei",
+        type=float,
+        default=None,
+        help="Cathode film resistance in ohm*m^2",
+    )
+
     args = parser.parse_args()
 
     template = args.template.resolve()
@@ -158,6 +165,15 @@ def main():
         "C_rate": str(args.crate),
         "V_cutoff": f"{args.v_cutoff}[V]",
     }
+
+    if args.r_cei is not None:
+
+        if not math.isfinite(args.r_cei) or args.r_cei < 0:
+            raise ValueError("Invalid CEI resistance.")
+
+        parameters["R_CEI"] = (
+            f"{args.r_cei}[ohm*m^2]"
+        )
 
     metadata = {
         "run_id": args.run_id,
