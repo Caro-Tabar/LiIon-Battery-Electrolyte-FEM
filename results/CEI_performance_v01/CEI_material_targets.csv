@@ -1,0 +1,7 @@
+thickness_nm,conservative_conductivity_S_m,tested_passing_conductivity_S_m
+1,1.0000000000000001e-07,8e-08
+5,5e-07,4e-07
+10,1e-06,8e-07
+20,2e-06,1.6e-06
+50,5e-06,4e-06
+100,1e-05,8e-06

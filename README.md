@@ -52,6 +52,41 @@ Regenerate the numerical summaries and figures using the published scientific da
 
 COMSOL is not required to reproduce the numerical analysis. Recomputing the original FEM solutions requires a licensed COMSOL installation and the corresponding MPH model template, which is not currently distributed with this repository.
 
+## Full-Cell Rate Capability and CEI Sensitivity
+
+The project includes 50 production FEM simulations
+covering numerical verification, discharge rate
+capability, and cathode interphase resistance.
+
+A 28-run factorial experiment investigated the
+interaction between discharge rate and CEI resistance.
+
+### Key Findings
+
+- At 5C, a CEI resistance of 0.1 ohm*m2 reduced
+  accessible capacity by 12.24% and energy by 16.60%.
+- The largest tested passing resistance at 5C was
+  0.0125 ohm*m2 under the selected engineering criteria.
+- A conservative CEI resistance target of 0.01 ohm*m2
+  was established for subsequent particle-scale modeling.
+- For a homogeneous 10 nm interphase, this corresponds
+  to an effective ionic conductivity of at least 1e-6 S/m.
+
+![CEI energy retention](results/CEI_performance_v01/CEI_energy_heatmap.png)
+
+![CEI design boundary](results/CEI_performance_v01/CEI_acceptance_boundary.png)
+
+[Full CEI performance report](results/CEI_performance_v01/CEI_performance_report.md)
+
+### Reproducing the CEI Analysis
+
+Run:
+
+`python scripts/analyze_cei_performance.py --input-dir data/CEI_performance_v01 --output-dir results/reproduced_CEI_performance`
+
+The numerical dataset and analysis workflow are
+distributed independently of the COMSOL model files.
+
 ## Project Status
 
 - [x] Full-cell DFN model
@@ -64,8 +99,8 @@ COMSOL is not required to reproduce the numerical analysis. Recomputing the orig
 - [x] Solver tolerance verification
 - [x] Automated particle-surface postprocessing
 - [x] Reproducible numerical analysis
-- [ ] Rate capability analysis
-- [ ] CEI resistance sensitivity
+- [x] Rate capability analysis
+- [x] CEI resistance sensitivity
 - [ ] Particle-scale CEI modeling
 - [ ] CEI growth and degradation
 - [ ] Multiscale design optimization

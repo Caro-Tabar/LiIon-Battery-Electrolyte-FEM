@@ -1,0 +1,8 @@
+R_CEI_ohm_m2,0.2,1.0,3.0,5.0
+0.0,nominal_duration,nominal_duration,nominal_duration,nominal_duration
+0.0001,nominal_duration,nominal_duration,nominal_duration,nominal_duration
+0.001,nominal_duration,nominal_duration,nominal_duration,nominal_duration
+0.005,nominal_duration,nominal_duration,nominal_duration,nominal_duration
+0.01,nominal_duration,nominal_duration,nominal_duration,voltage_cutoff
+0.05,nominal_duration,nominal_duration,nominal_duration,voltage_cutoff
+0.1,nominal_duration,nominal_duration,nominal_duration,voltage_cutoff
